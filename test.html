@@ -171,11 +171,12 @@ main {
  letter-spacing: 0.08em;
 }
 
+/* 投稿の高さは内容に応じて自動調整 */
 .news-list {
  display: flex;
  flex-direction: column;
  gap: 0;
- max-height: calc(3 * 72px + 2 * 6px);
+ max-height: 260px;
  overflow-y: auto;
  padding-right: 8px;
  scrollbar-width: thin;
@@ -193,10 +194,11 @@ main {
 
 .news-item {
  display: flex;
+ align-items: flex-start;
  gap: 16px;
- padding: 12px 0;
+ padding: 14px 0;
  border-bottom: 1px solid #eee;
- min-height: 72px;
+ min-height: 0;
 }
 
 .news-item:last-child {
@@ -210,9 +212,7 @@ main {
  min-width: 66px;
 }
 
-/* =========================
- NEWS内アンカーリンク
-========================= */
+/* NEWS内アンカーリンク */
 .news-link {
  color: #222;
  text-decoration: none;
@@ -265,6 +265,7 @@ main {
  display: flex;
  align-items: center;
  gap: 15px;
+ min-width: 0;
 }
 
 .icon {
@@ -283,6 +284,7 @@ main {
  font-size: 20px;
  color: #999;
  transition: transform 0.25s ease;
+ flex-shrink: 0;
 }
 
 .accordion.open .arrow {
@@ -473,6 +475,28 @@ main {
  font-weight: 700;
 }
 
+/* 二次会タイトル＋締切バッジ */
+.after-party-title {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ min-width: 0;
+}
+
+.after-party-badge {
+ display: inline-block;
+ flex-shrink: 0;
+ color: #8b0000;
+ background: #fff;
+ border: 1px solid #c65b5b;
+ border-radius: 6px;
+ padding: 3px 8px;
+ font-size: 13px;
+ font-weight: 700;
+ line-height: 1.4;
+ white-space: nowrap;
+}
+
 /* =========================
  幹事・参加者
 ========================= */
@@ -539,15 +563,16 @@ footer {
   padding: 20px;
  }
 
+ /* NEWSは文章量に応じて投稿の高さを自動調整 */
  .news-list {
-  max-height: calc(3 * 86px + 2 * 10px);
+  max-height: 300px;
   padding-right: 4px;
  }
 
  .news-item {
   display: block;
-  min-height: 86px;
-  padding: 10px 0;
+  min-height: 0;
+  padding: 12px 0;
  }
 
  .news-date {
@@ -580,6 +605,15 @@ footer {
 
  .notice-item {
   padding: 15px 0;
+ }
+
+ .after-party-title {
+  gap: 7px;
+ }
+
+ .after-party-badge {
+  font-size: 11px;
+  padding: 3px 6px;
  }
 }
 </style>
@@ -627,7 +661,6 @@ footer {
  ヘッダー
 ========================= -->
 <header>
-
  <div class="school-name">
   岸和田高等学校　49期
  </div>
@@ -635,7 +668,6 @@ footer {
  <h1>
   同窓会 ポータルサイト
  </h1>
-
 </header>
 
 <main>
@@ -667,22 +699,22 @@ footer {
 
   <div class="news-item">
    <div class="news-date">
-    2026.12.1
+    2026.11.26
    </div>
    <div>
     <a href="#participants" class="news-link">
-     参加者が130名を超えました！参加者情報より名簿をご確認いただけます
+     参加者が110名を超えました！参加者情報より名簿をご確認いただけます
     </a>
    </div>
   </div>
 
   <div class="news-item">
    <div class="news-date">
-    2026.12.1
+    2026.11.21
    </div>
    <div>
     <a href="#payment" class="news-link">
-     一次会会費の支払いは11月30日で締め切りとなりました。以降の参加希望は幹事まで直接メールでご連絡ください
+     一次会会費の支払いは11月30日が締め切りとなります。お忘れなきようお願いいたします
     </a>
    </div>
   </div>
@@ -699,7 +731,6 @@ footer {
   </div>
 
  </div>
-
 </section>
 
 <!-- =====================
@@ -708,11 +739,14 @@ footer {
 <section class="accordion">
 
  <button class="accordion-button" type="button">
+
   <div class="accordion-left">
    <div class="icon">📍</div>
    <div>会場情報</div>
   </div>
+
   <div class="arrow">⌄</div>
+
  </button>
 
  <div class="accordion-content">
@@ -882,16 +916,26 @@ footer {
 <!-- =====================
  二次会参加者の事前確認
 ====================== -->
-<section
- class="accordion after-party-section"
- id="after-party"
->
+<section class="accordion after-party-section" id="after-party">
 
  <button class="accordion-button" type="button">
 
   <div class="accordion-left">
+
    <div class="icon">🍻</div>
-   <div>二次会参加者の事前確認</div>
+
+   <div class="after-party-title">
+
+    <span>
+     二次会参加者の事前確認
+    </span>
+
+    <span class="after-party-badge">
+     12/20締切
+    </span>
+
+   </div>
+
   </div>
 
   <div class="arrow">⌄</div>
@@ -1152,14 +1196,14 @@ document.querySelectorAll('.news-link').forEach(link => {
   /* 対象アコーディオンを開く */
   target.classList.add('open');
 
-  /* URLのアンカーも更新 */
+  /* URLのアンカーを更新 */
   history.replaceState(
    null,
    '',
    targetId
   );
 
-  /* 開いた後に対象まで移動 */
+  /* 開いた後に対象ブロックへ移動 */
   setTimeout(() => {
 
    target.scrollIntoView({
