@@ -171,7 +171,7 @@ main {
  letter-spacing: 0.08em;
 }
 
-/* 投稿の高さは内容に応じて自動調整 */
+/* PCでは縦方向のFlex */
 .news-list {
  display: flex;
  flex-direction: column;
@@ -199,6 +199,7 @@ main {
  padding: 14px 0;
  border-bottom: 1px solid #eee;
  min-height: 0;
+ flex-shrink: 0;
 }
 
 .news-item:last-child {
@@ -563,21 +564,44 @@ footer {
   padding: 20px;
  }
 
- /* NEWSは文章量に応じて投稿の高さを自動調整 */
+ /*
+  スマホではNEWS全体を240px以内に制限。
+  Flexを解除して各投稿を通常の縦積みにすることで、
+  長文が折り返されても投稿同士が重ならないようにする。
+ */
  .news-list {
-  max-height: 300px;
+  display: block;
+  max-height: 240px;
+  overflow-y: auto;
   padding-right: 4px;
  }
 
  .news-item {
   display: block;
-  min-height: 0;
+  width: 100%;
+  min-height: auto;
+  height: auto;
   padding: 12px 0;
+  overflow: visible;
  }
 
  .news-date {
   display: block;
+  width: 100%;
+  min-width: 0;
   margin-bottom: 3px;
+ }
+
+ .news-item > div:last-child {
+  display: block;
+  width: 100%;
+ }
+
+ .news-link {
+  display: block;
+  width: 100%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
  }
 
  .accordion-button {
@@ -714,7 +738,7 @@ footer {
    </div>
    <div>
     <a href="#payment" class="news-link">
-     一次会会費の支払いは11月30日で締め切りました。以降の申し込みはは幹事までメールでご連絡お願いいたします
+     一次会会費の支払いは11月30日で締め切りました。以降の申し込みは幹事までメールでご連絡お願いいたします
     </a>
    </div>
   </div>
@@ -998,7 +1022,7 @@ footer {
    </p>
 
    <a
-    href=https://docs.google.com/forms/d/e/1FAIpQLSdMO4PpxziFerxSoxCWE_Id7R7MnT2j9nH95j9j9vVnKoFPEw/viewform
+    href="https://docs.google.com/forms/d/e/1FAIpQLSdMO4PpxziFerxSoxCWE_Id7R7MnT2j9nH95j9j9vVnKoFPEw/viewform"
     target="_blank"
     rel="noopener noreferrer"
     class="link-button payment-button"
